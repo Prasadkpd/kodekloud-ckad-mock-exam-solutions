@@ -1,13 +1,5 @@
 # KodeKloud CKAD Mock Exam 01 — Questions & Solutions
 
-## Exam overview
-
-- **Exam:** 01
-- **Score shown in source:** 0%
-- **Pass percentage shown in source:** 75%
-- **Questions:** 21
-
----
 
 <details>
 <summary><strong>Question 01 — Weight: 8/100</strong></summary>
@@ -30,14 +22,11 @@ kubectl config use-context cluster1
 ```
 
 
-In the ckad-multi-containers namespace, create a pod named tres-containers-pod, which has 3 containers matching the below requirements:
+Create a pod named `tres-containers-pod` in the `ckad-multi-containers` namespace with three containers:
 
-
-The first container named primero runs busybox:1.28 image and has ORDER=FIRST environment variable.
-
-The second container named segundo runs nginx:1.17 image and is exposed at port 8080.
-
-The last container named tercero runs busybox:1.31.1 image and has ORDER=THIRD environment variable.
+- **First container — `primero`:** Use the `busybox:1.28` image and set the `ORDER=FIRST` environment variable.
+- **Second container — `segundo`:** Use the `nginx:1.17` image and expose port `8080`.
+- **Third container — `tercero`:** Use the `busybox:1.31.1` image and set the `ORDER=THIRD` environment variable.
 
 
 **NOTE:** All pod containers should be in the running state. The busybox containers exit at once without a command, so give them one that keeps them running (for example sleep 3600).
@@ -92,23 +81,23 @@ status: {}
 
 ### Evaluation details
 
-Is the primero container running?
+- Is the primero container running?
 
-Is the primero container use busybox:1.28 image?
+- Is the primero container use busybox:1.28 image?
 
-Is the primero container environment variable well configured?
+- Is the primero container environment variable well configured?
 
-Does the segundo container running?
+- Does the segundo container running?
 
-Does the segundo container use nginx:1.17 image?
+- Does the segundo container use nginx:1.17 image?
 
-Is the segundo container expose at port 8080?
+- Is the segundo container expose at port 8080?
 
-Is the tercero container running?
+- Is the tercero container running?
 
-Is the tercero container use busybox:1.31.1 image?
+- Is the tercero container use busybox:1.31.1 image?
 
-Is the tercero container environment variable well configured?
+- Is the tercero container environment variable well configured?
 
 </details>
 
@@ -135,14 +124,11 @@ kubectl config use-context cluster1
 ```
 
 
-Create a storage class with the name banana-sc-ckad08-str as per the properties given below:
+Create a StorageClass named `banana-sc-ckad08-str` with the following properties:
 
-
-- Provisioner should be kubernetes.io/no-provisioner,
-
-- Volume binding mode should be WaitForFirstConsumer.
-
-- Volume expansion should be enabled.
+- **Provisioner:** `kubernetes.io/no-provisioner`
+- **Volume binding mode:** `WaitForFirstConsumer`
+- **Volume expansion:** Enabled (`allowVolumeExpansion: true`)
 
 
 ### Solution
@@ -163,7 +149,7 @@ volumeBindingMode: WaitForFirstConsumer
 
 ### Evaluation details
 
-Is banana-sc-ckad08-str storage class created?
+- Is banana-sc-ckad08-str storage class created?
 
 </details>
 
@@ -190,10 +176,12 @@ kubectl config use-context cluster2
 ```
 
 
-In the ckad-job namespace, create a cronjob named simple-node-job to run every 30 minutes to list all the running processes inside a container that used node image (the command needs to be run in a shell).
+Create a CronJob named `simple-node-job` in the `ckad-job` namespace with these requirements:
 
-
-In Unix-based operating systems, ps -eaf can be use to list all the running processes.
+- Run every **30 minutes**.
+- Use the `node` image.
+- Run the command in a shell.
+- List all running processes using `ps -eaf`.
 
 
 ### Solution
@@ -229,13 +217,13 @@ Then use kubectl apply -f file_name.yaml to create the required object.
 
 ### Evaluation details
 
-Is cronjob simple-node-job created?
+- Is cronjob simple-node-job created?
 
-Does the cronjob use the node image?
+- Does the cronjob use the node image?
 
-Does the cronjob run ps -eaf in a shell?
+- Does the cronjob run ps -eaf in a shell?
 
-Does the cronjob run every 30 minutes?
+- Does the cronjob run every 30 minutes?
 
 </details>
 
@@ -262,9 +250,13 @@ kubectl config use-context cluster3
 ```
 
 
-In the ckad-pod-design namespace, create a pod called ckad-ubuntu-qwfefefwe that runs a ubuntu image.
+Create a Pod with the following requirements:
 
-The pod's container should be named ubuntu-server; the container will sleep for 3600 seconds.
+- **Namespace:** `ckad-pod-design`
+- **Pod name:** `ckad-ubuntu-qwfefefwe`
+- **Image:** `ubuntu`
+- **Container name:** `ubuntu-server`
+- **Command:** Sleep for `3600` seconds.
 
 
 ### Solution
@@ -326,11 +318,11 @@ kubectl run ckad-ubuntu-qwfefefwe \
 
 ### Evaluation details
 
-Is the pod ckad-ubuntu-qwfefefwe running?
+- Is the pod ckad-ubuntu-qwfefefwe running?
 
-Is the container image ubuntu?
+- Is the container image ubuntu?
 
-Is the required command available?
+- Is the required command available?
 
 </details>
 
@@ -357,32 +349,36 @@ kubectl config use-context cluster3
 ```
 
 
-In this task, we have to create two identical environments that are running different versions of the application. The team decided to use the Blue/green deployment method to deploy a total of 10 application pods which can mitigate common risks such as downtime and rollback capability.
+Create two identical environments running different application versions using the **blue/green deployment** method. Deploy a total of **10 application Pods** to help mitigate risks such as downtime and to support rollback capability.
 
-Also, we have to route traffic in such a way that 30% of the traffic is sent to the green-apd environment and the rest is sent to the blue-apd environment. All the development processes will happen on cluster 3 because it has enough resources for scalability and utility consumption.
+Route traffic as follows:
 
+- **70%** to `blue-apd`.
+- **30%** to `green-apd`.
+- Perform the development work on `cluster3`, which has sufficient resources for scalability and utility consumption.
 
-Specification details for creating a blue-apd deployment are listed below: -
+**Blue deployment — `blue-apd`**
 
-The name of the deployment is blue-apd.
-Use the label type-one: blue.
-Use the image kodekloud/webapp-color:v1.
-Add labels to the pod type-one: blue and version: v1.
+- Deployment name: `blue-apd`
+- Deployment label: `type-one: blue`
+- Image: `kodekloud/webapp-color:v1`
+- Pod labels: `type-one: blue` and `version: v1`
 
-Specification details for creating a green-apd deployment are listed below: -
+**Green deployment — `green-apd`**
 
-The name of the deployment is green-apd.
-Use the label type-two: green.
-Use the image kodekloud/webapp-color:v2.
-Add labels to the pod type-two: green and version: v1.
+- Deployment name: `green-apd`
+- Deployment label: `type-two: green`
+- Image: `kodekloud/webapp-color:v2`
+- Pod labels: `type-two: green` and `version: v1`
 
-We have to create a service called route-apd-svc for these deployments. Details are here: -
+**Service — `route-apd-svc`**
 
-The name of the service is route-apd-svc.
-Use the correct service type to access the application from outside the cluster and application should listen on port 8080.
-Use the selector label version: v1.
+- Service name: `route-apd-svc`
+- Use a service type that allows access to the application from outside the cluster.
+- Application port: `8080`
+- Selector: `version: v1`
 
-**NOTE:** - Both deployments use the pod label version: v1, so the service selects the pods of both. Set the replicas of the two deployments so that the 10 pods split the traffic 70% / 30%. All the resources should be created in the default namespace.
+**NOTE:** Both deployments use the Pod label `version: v1`, so the Service selects Pods from both deployments. Set the replica counts so that the 10 Pods split traffic 70% / 30%. Create all resources in the `default` namespace.
 
 
 You can check the status of the application from the terminal by running the curl command with the following syntax:
@@ -519,11 +515,11 @@ kubectl create -f <FILE-NAME-1>.yaml -f <FILE-NAME-2>.yaml -f <FILE-NAME-3>.yaml
 
 ### Evaluation details
 
-Is blue-apd correct (7 replicas, pod labels type-one=blue and version=v1, image v1)?
+- Is blue-apd correct (7 replicas, pod labels type-one=blue and version=v1, image v1)?
 
-Is green-apd correct (3 replicas, pod labels type-two=green and version=v1, image v2)?
+- Is green-apd correct (3 replicas, pod labels type-two=green and version=v1, image v2)?
 
-Is route-apd-svc a NodePort service to port 8080 selecting version=v1?
+- Is route-apd-svc a NodePort service to port 8080 selecting version=v1?
 
 </details>
 
@@ -550,11 +546,10 @@ kubectl config use-context cluster3
 ```
 
 
-On cluster3, in the dev-001 namespace, one of the interns deployed one web application called news-apd.
+On `cluster3`, in the `dev-001` namespace, a web application named `news-apd` has been deployed. After it was deployed on the worker node, alerts indicated that the Pod was crashing.
 
-After successfully deploying on the worker node, we start getting alerts about the pod crashing.
-
-We want you to inspect the dev-001 namespace and fix those issues.
+- Inspect the `dev-001` namespace.
+- Identify and fix the issue affecting `news-apd`.
 
 
 ### Solution
@@ -618,7 +613,7 @@ The pod should be running.
 
 ### Evaluation details
 
-Is deployment running?
+- Is deployment running?
 
 </details>
 
@@ -641,14 +636,15 @@ For this question, please set the context to cluster2 by running:
 kubectl config use-context cluster2
 ```
 
-On the student-node, a Helm chart repository is given under the /opt/ path. It contains the files that describe a set of Kubernetes resources that can be deployed as a single unit. The files have some issues. Fix those issues and deploy them with the following specifications: -
+On `student-node`, locate the Helm chart under `/opt/`. Fix the chart issues and deploy it with these specifications:
 
-The release name should be webapp-color-apd.
-All the resources should be deployed on the frontend-apd namespace.
-The service type should be node port.
-Scale the deployment to 3.
-Application version should be 1.20.0 (the chart's appVersion; keep the image tag v1, there is no 1.20.0 image).
-**NOTE:** - Remember to make necessary changes in the values.yaml and Chart.yaml files according to the specifications, and, to fix the issues, inspect the template files.
+- **Release name:** `webapp-color-apd`
+- **Namespace:** `frontend-apd`
+- **Service type:** `NodePort`
+- **Deployment replicas:** `3`
+- **Chart application version (`appVersion`):** `1.20.0`
+- Keep the image tag as `v1`; there is no `1.20.0` image.
+**NOTE:** Make the necessary changes in `values.yaml` and `Chart.yaml` according to the specifications. Inspect the template files and fix the issues found there.
 
 
 ### Solution
@@ -737,17 +733,17 @@ helm ls -n frontend-apd
 
 ### Evaluation details
 
-Is the release name set?
+- Is the release name set?
 
-Are the resources deployed on given namespace?
+- Are the resources deployed on given namespace?
 
-Is the service type defined?
+- Is the service type defined?
 
-Is the deployment scaled?
+- Is the deployment scaled?
 
-Is the application version set?
+- Is the application version set?
 
-Are the 3 pods of webapp-color-apd ready?
+- Are the 3 pods of webapp-color-apd ready?
 
 </details>
 
@@ -774,7 +770,11 @@ kubectl config use-context cluster3
 ```
 
 
-We have deployed a pod pod22-ckad-svcn in the default namespace. Create a service svc22-ckad-svcn that will expose the pod at port 6335.
+In the `default` namespace:
+
+- An existing Pod is named `pod22-ckad-svcn`.
+- Create a Service named `svc22-ckad-svcn`.
+- Expose the Pod through the Service on port `6335`.
 
 
 **Note:** Use the imperative command for the above scenario.
@@ -798,9 +798,9 @@ It will create a service with name svc22-ckad-svcn and pod will be exposed at po
 
 ### Evaluation details
 
-Is service svc22-ckad-svcn created?
+- Is service svc22-ckad-svcn created?
 
-Is the pod exposed at port 6335?
+- Is the pod exposed at port 6335?
 
 </details>
 
@@ -827,10 +827,14 @@ kubectl config use-context cluster3
 ```
 
 
-You are requested to create a network policy named deny-all-svcn that denies all incoming and outgoing traffic to ckad12-svcn namespace.
+Create a NetworkPolicy with these requirements:
+
+- **Name:** `deny-all-svcn`
+- **Namespace:** `ckad12-svcn`
+- Deny all incoming (Ingress) and outgoing (Egress) traffic.
 
 
-**Note:** The namespace ckad12-svcn doesn't exist. Create the namespace before creating the Policy.
+**Note:** The namespace `ckad12-svcn` does not exist. Create it before creating the NetworkPolicy.
 
 
 ### Solution
@@ -855,13 +859,13 @@ spec:
 
 ### Evaluation details
 
-Is namespace created?
+- Is namespace created?
 
-Is network Policy created?
+- Is network Policy created?
 
-Does the policy select all pods and deny all ingress?
+- Does the policy select all pods and deny all ingress?
 
-Does the policy deny all egress?
+- Does the policy deny all egress?
 
 </details>
 
@@ -886,15 +890,13 @@ kubectl config use-context cluster3
 ```
 
 
-We have an external webserver running on student-node which is exposed at port 9999.
+An external webserver is running on `student-node` and is exposed on port `9999`. A Service named `external-webserver-ckad01-svcn` already exists but is not working as expected.
 
-We have also created a service called external-webserver-ckad01-svcn that can connect to our local webserver from within the cluster3 but, at the moment, it is not working as expected.
+Fix the issue so that:
 
-
-Fix the issue so that other pods within cluster3 can use external-webserver-ckad01-svcn service to access the webserver.
-
-
-The cluster nodes can reach the student-node IP address.
+- Other Pods in `cluster3` can access the webserver through `external-webserver-ckad01-svcn`.
+- The Service points to the external webserver running on `student-node`.
+- The cluster nodes can reach the `student-node` IP address.
 
 
 ### Solution
@@ -961,11 +963,11 @@ student-node ~ ➜  kubectl --context cluster3 run --rm  -i test-curl-pod --imag
 
 ### Evaluation details
 
-Do the service endpoints point to the student-node IP?
+- Do the service endpoints point to the student-node IP?
 
-Is correct port specified ?
+- Is correct port specified ?
 
-Can a pod in cluster3 reach the webserver through the service?
+- Can a pod in cluster3 reach the webserver through the service?
 
 </details>
 
@@ -991,10 +993,13 @@ kubectl config use-context cluster2
 ```
 
 
-In the default namespace, deploy a pod with name webapp-svcn using the kodekloud/webapp-color image with the label tier=msg.
+In the `default` namespace:
 
-
-Now, Create a service webapp-service-svcn to expose the pod webapp-svcn application within the cluster on port 6379.
+- Deploy a Pod named `webapp-svcn`.
+- Use the `kodekloud/webapp-color` image.
+- Add the label `tier=msg` to the Pod.
+- Create a Service named `webapp-service-svcn`.
+- Expose the application within the cluster on port `6379`.
 
 
 ### Solution
@@ -1015,19 +1020,19 @@ Now run the command: kubectl expose pod webapp-svcn --port=6379 --name webapp-se
 
 ### Evaluation details
 
-Pod Name: webapp-svcn.
+- Pod Name: webapp-svcn.
 
-Image used is kodekloud/webapp-color.
+- Image used is kodekloud/webapp-color.
 
-Pod is created with label tier=msg.
+- Pod is created with label tier=msg.
 
-Is service webapp-service-svcn created?
+- Is service webapp-service-svcn created?
 
-Is port 6379 configured for service?
+- Is port 6379 configured for service?
 
-Is service created is of type "ClusterIP"?
+- Is service created is of type "ClusterIP"?
 
-Does the service created use the right labels?
+- Does the service created use the right labels?
 
 </details>
 
@@ -1054,13 +1059,12 @@ kubectl config use-context cluster1
 ```
 
 
-For this scenario, create a Service called ckad12-service that routes traffic to an external IP address.
+Create a Service in the `default` namespace with the following requirements:
 
-
-Please note that service should listen on port 53 and be of type ExternalName. Use the external IP address 8.8.8.8
-
-
-Create the service in the default namespace.
+- **Service name:** `ckad12-service`
+- **Service type:** `ExternalName`
+- **External name:** `8.8.8.8`
+- **Service port:** `53`
 
 
 ### Solution
@@ -1084,11 +1088,11 @@ spec:
 
 ### Evaluation details
 
-Is service ckad12-service created?
+- Is service ckad12-service created?
 
-Is service of type - "ExternalName"?
+- Is service of type - "ExternalName"?
 
-Is service configured with externalName - 8.8.8.8?
+- Is service configured with externalName - 8.8.8.8?
 
 </details>
 
@@ -1111,21 +1115,22 @@ For this question, please set the context to cluster1 by running:
 kubectl config use-context cluster1
 ```
 
-Create a pod named ckad17-qos-aecs-3 in namespace ckad17-nqoss-aecs with image nginx and container name ckad17-qos-ctr-3-aecs.
+Complete the following tasks in the `ckad17-nqoss-aecs` namespace:
 
-Define other fields such that the Pod is configured to use the Quality of Service (QoS) class of Burstable.
+- Create a Pod named `ckad17-qos-aecs-3`.
+- Use the `nginx` image.
+- Name the container `ckad17-qos-ctr-3-aecs`.
+- Configure the Pod to use the **Burstable** Quality of Service (QoS) class.
+- Retrieve the name and QoS class of every Pod in the namespace.
+- Save the output to `/root/qos_status_aecs`.
 
-Also retrieve the name and QoS class of each Pod in the namespace ckad17-nqoss-aecs in the below format and save the output to a file named qos_status_aecs in the /root directory.
-
-Format:
+Use this output format:
 
 ```text
 NAME    QOS
-```
-```text
 pod-1   qos_class
-```
 pod-2   qos_class
+```
 
 
 ### Solution
@@ -1173,9 +1178,9 @@ student-node ~ ➜  kubectl --namespace=ckad17-nqoss-aecs get pod --output=custo
 
 ### Evaluation details
 
-Is the pod created with the "QoS" class of 'Burstable'?
+- Is the pod created with the "QoS" class of 'Burstable'?
 
-Is the QoS class of each pod retrieved in the format mentioned?
+- Is the QoS class of each pod retrieved in the format mentioned?
 
 </details>
 
@@ -1202,11 +1207,12 @@ kubectl config use-context cluster2
 ```
 
 
-Create a custom resource my-anime of kind Anime in the default namespace with the below specifications:
+Create a custom resource in the `default` namespace with the following specifications:
 
-
-**Name of Anime:** Death Note
-**Episode Count:** 37
+- **Resource name:** `my-anime`
+- **Kind:** `Anime`
+- **Anime name:** `Death Note`
+- **Episode count:** `37`
 
 
 **TIP:** You may find the respective CRD with anime substring in it.
@@ -1269,7 +1275,7 @@ my-anime   23s
 
 ### Evaluation details
 
-Are correct specifications used for custom resource?
+- Are correct specifications used for custom resource?
 
 </details>
 
@@ -1296,7 +1302,11 @@ kubectl config use-context cluster1
 ```
 
 
-Create a ConfigMap named ckad04-config-multi-env-files-aecs in the default namespace from the environment(env) files provided at /root/ckad04-multi-cm directory.
+Create a ConfigMap with these requirements:
+
+- **Name:** `ckad04-config-multi-env-files-aecs`
+- **Namespace:** `default`
+- **Source:** Environment files in `/root/ckad04-multi-cm/`.
 
 
 ### Solution
@@ -1332,7 +1342,7 @@ metadata:
 
 ### Evaluation details
 
-Is ConfigMap created with proper configuration ?
+- Is ConfigMap created with proper configuration ?
 
 </details>
 
@@ -1359,21 +1369,14 @@ kubectl config use-context cluster3
 ```
 
 
-We have already deployed the required pods and services in the namespace ckad01-db-sec.
+The required Pods and Services are already deployed in the `ckad01-db-sec` namespace. Complete the following tasks:
 
-
-Create a new secret named ckad01-db-scrt-aecs with the data given below.
-
-
-**Secret Name:** ckad01-db-scrt-aecs
-
-**Secret 1:** DB_Host=sql01
-
-**Secret 2:** DB_User=root
-
-**Secret 3:** DB_Password=password123
-
-Configure ckad01-mysql-server to load environment variables from the newly created secret, where the keys from the secret should become the environment variable name in the Pod.
+- Create a Secret named `ckad01-db-scrt-aecs` with these key-value pairs:
+  - `DB_Host=sql01`
+  - `DB_User=root`
+  - `DB_Password=password123`
+- Configure `ckad01-mysql-server` to load environment variables from this Secret.
+- Use the Secret keys as the environment variable names in the Pod.
 
 ### Solution
 
@@ -1447,9 +1450,9 @@ DB_Host=sql01
 
 ### Evaluation details
 
-Is the secret created with correct values ?
+- Is the secret created with correct values ?
 
-Is the pod configured to use secret as env vars?
+- Is the pod configured to use secret as env vars?
 
 </details>
 
@@ -1476,9 +1479,14 @@ kubectl config use-context cluster2
 ```
 
 
-Create a ResourceQuota called ckad16-rqc in the namespace ckad16-rqc-ns and enforce a limit of one ResourceQuota for the namespace.
+Create a ResourceQuota with these requirements:
 
-Both resourcequotas: "1" and count/resourcequotas: "1" are accepted. Create the namespace if it does not exist.
+- **Name:** `ckad16-rqc`
+- **Namespace:** `ckad16-rqc-ns`
+- Enforce a limit of **one ResourceQuota** in the namespace.
+- Create the namespace if it does not already exist.
+
+Both `resourcequotas: "1"` and `count/resourcequotas: "1"` are accepted.
 
 
 ### Solution
@@ -1519,7 +1527,7 @@ ckad16-rqc   20s   resourcequotas: 1/1
 
 ### Evaluation details
 
-Is resource quota created?
+- Is resource quota created?
 
 </details>
 
@@ -1546,13 +1554,13 @@ kubectl config use-context cluster2
 ```
 
 
-Using the pod template on student-node at /root/ckad08-dotfile-aecs.yaml , create a pod ckad18-secret-pod in the namespace ckad18-secret with the specifications as defined below:
+Using the Pod template at `/root/ckad08-dotfile-aecs.yaml` on `student-node`, create a Pod with these requirements:
 
-
-Define a volume section named secret-volume that is backed by a Kubernetes Secret named ckad18-secret-aecs.
-
-
-Mount the secret-volume volume to the container's /etc/secret-volume directory in read-only mode, so that the container can access the secrets stored in the ckad18-secret-aecs secret.
+- **Pod name:** `ckad18-secret-pod`
+- **Namespace:** `ckad18-secret`
+- Define a volume named `secret-volume` backed by the Kubernetes Secret `ckad18-secret-aecs`.
+- Mount `secret-volume` at `/etc/secret-volume` in the container.
+- Mount the volume in **read-only** mode.
 
 
 ### Solution
@@ -1587,9 +1595,9 @@ EOF
 
 ### Evaluation details
 
-Is "read-only" volume created using "ckad18-secret-aecs" ?
+- Is "read-only" volume created using "ckad18-secret-aecs" ?
 
-Is 'readonly' volumeMount used with correct path ?
+- Is 'readonly' volumeMount used with correct path ?
 
 </details>
 
@@ -1615,15 +1623,11 @@ kubectl config use-context cluster1
 ```
 
 
-Update the newly created pod simple-webapp-aom in the default namespace with a readinessProbe using the given specifications.
+Update the Pod `simple-webapp-aom` in the `default` namespace with an HTTP readiness probe:
 
-Configure an HTTP readiness probe with:
-
-path value set to /ready
-
-port number to access container is 8080
-
-initialDelaySeconds set to 15 (to allow app startup time)
+- **Path:** `/ready`
+- **Container port:** `8080`
+- **Initial delay:** `15` seconds, to allow application startup time.
 
 
 **Note:** You need to recreate the pod to add the readiness probe configuration.
@@ -1665,17 +1669,17 @@ kubectl replace -f simple-webapp-aom.yaml --force
 
 ### Evaluation details
 
-Is pod simple-webapp-aom recreated with a readiness probe and Running?
+- Is pod simple-webapp-aom recreated with a readiness probe and Running?
 
-Image Name: kodekloud/webapp-delayed-start (pod recreated with the probe)
+- Image Name: kodekloud/webapp-delayed-start (pod recreated with the probe)
 
-Readiness Probe: httpGet
+- Readiness Probe: httpGet
 
-Http Probe: /ready
+- Http Probe: /ready
 
-Http Port: 8080
+- Http Port: 8080
 
-Is initialDelaySeconds 15?
+- Is initialDelaySeconds 15?
 
 </details>
 
@@ -1700,9 +1704,10 @@ For this question, please set the context to cluster1 by running:
 kubectl config use-context cluster1
 ```
 
-Pod manifest file is already given on the student-node under the /root/ directory, called ckad-pod-busybox.yaml.
+A Pod manifest named `ckad-pod-busybox.yaml` is available in the `/root/` directory on `student-node`.
 
-There is error with manifest file correct the file and create resource in the default namespace.
+- Identify and correct the error in the manifest.
+- Create the resource in the `default` namespace.
 
 
 ### Solution
@@ -1733,11 +1738,11 @@ spec:
 
 ### Evaluation details
 
-Is the pod ckad-pod-busybox running?
+- Is the pod ckad-pod-busybox running?
 
-Is correct apiVersion used?
+- Is correct apiVersion used?
 
-Is image busybox?
+- Is image busybox?
 
 </details>
 
@@ -1763,7 +1768,12 @@ kubectl config use-context cluster3
 ```
 
 
-Create a new pod in the default namespace with image redis and name ckad-probe and configure the pod with livenessProbe with command ls and set initialDelaySeconds to 5 .
+Create a Pod in the `default` namespace with these requirements:
+
+- **Pod name:** `ckad-probe`
+- **Image:** `redis`
+- Configure a liveness probe using the `exec` command `ls`.
+- Set `initialDelaySeconds` to `5`.
 
 
 **TIP:** - Make use of the imperative command to create the above pod.
@@ -1813,15 +1823,15 @@ kubectl create -f ckad-probe.yaml
 
 ### Evaluation details
 
-Podname: ckad-probe
+- Podname: ckad-probe
 
-Does the pod use the redis image?
+- Does the pod use the redis image?
 
-livenessProbe
+- livenessProbe
 
-Command set to ls
+- Command set to ls
 
 
-You are in the result page and the terminal is still alive! Therefore, reviewing your work for each question is still possible.
+- You are in the result page and the terminal is still alive! Therefore, reviewing your work for each question is still possible.
 
 </details>
